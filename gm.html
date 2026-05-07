@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gana Mama Restaurant - Express Order</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --bg-yellow: #e8be32; /* Pleasant yellow, not too blinding */
+            --light-yellow: #FFF8E1;
+            --primary-red: #D32F2F;
+            --dark-red: #b71c1c;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-yellow);
+            color: var(--dark-red);
+        }
+
+        /* Navbar & Header */
+        header {
+            background-color: var(--bg-yellow);
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .status-open {
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .vacancy-badge {
+            background-color: var(--white);
+            color: var(--primary-red);
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-red);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--primary-red);
+            color: var(--bg-yellow);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2.section-title {
+            text-align: center;
+            margin: 30px 0 20px;
+            border-bottom: 3px solid var(--primary-red);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border: 2px solid var(--primary-red);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.2);
+        }
+
+        .menu-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--dark-red);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background-color: var(--primary-red);
+            color: var(--bg-yellow);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* Cart & Checkout Section */
+        .checkout-section {
+            background: var(--bg-yellow);
+            border: 3px dashed var(--primary-red);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .cart-items {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .cart-items li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(211, 47, 47, 0.3);
+            font-weight: bold;
+        }
+
+        .cart-total {
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .order-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .order-options label {
+            flex: 1;
+            background: var(--white);
+            border: 2px solid var(--primary-red);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .order-options input[type="radio"] {
+            display: none;
+        }
+
+        .order-options input[type="radio"]:checked + label {
+            background: var(--primary-red);
+            color: var(--bg-yellow);
+        }
+
+        #address-container {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--primary-red);
+            border-radius: 5px;
+            resize: vertical;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            font-size: 18px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        /* Footer Info */
+        footer {
+            background-color: var(--primary-red);
+            color: var(--bg-yellow);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        .empty-cart-msg {
+            text-align: center;
+            color: var(--dark-red);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Gana Mama</div>
+        <div class="status-bar">
+            <div class="status-open" id="shop-status">OPEN NOW</div>
+            <div class="vacancy-badge">Dine-in Seats: <span id="vacancy-count">12</span></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Skip the Line. Order Online.</h1>
+        <p>Get your Pre-Token now and grab your Biryani instantly!</p>
+        <button class="btn" style="width: auto; background-color: var(--bg-yellow); color: var(--primary-red);" onclick="document.getElementById('menu-section').scrollIntoView({behavior: 'smooth'})">Get Token Now</button>
+    </section>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title" id="menu-section">Our Famous Menu</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Dum Biryani</h3>
+                <p>Authentic slow-cooked goodness.</p>
+                <div class="price">₹160</div>
+                <button class="btn" onclick="addToCart('Dum Biryani', 160)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Fry Piece Biryani</h3>
+                <p>Spicy, crispy chicken perfection.</p>
+                <div class="price">₹180</div>
+                <button class="btn" onclick="addToCart('Fry Piece Biryani', 180)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Cool Drinks</h3>
+                <p>Coke / Sprite / Thumbs Up</p>
+                <div class="price">₹40</div>
+                <button class="btn" onclick="addToCart('Cool Drink', 40)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Water Bottle</h3>
+                <p>Chilled 1L Mineral Water</p>
+                <div class="price">₹20</div>
+                <button class="btn" onclick="addToCart('Water Bottle', 20)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <h2 class="section-title">Student Combos</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <h3>Combo 1: The Solo</h3>
+                <p>1 Dum Biryani + 1 Cool Drink</p>
+                <div class="price">₹190 <span style="font-size:14px; text-decoration:line-through;">₹200</span></div>
+                <button class="btn" onclick="addToCart('Solo Combo (Dum+Drink)', 190)">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Combo 2: The Duo</h3>
+                <p>2 Fry Piece Biryani + 2 Drinks</p>
+                <div class="price">₹400 <span style="font-size:14px; text-decoration:line-through;">₹440</span></div>
+                <button class="btn" onclick="addToCart('Duo Combo (2 Fry+2 Drink)', 400)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="checkout-section" id="checkout">
+            <h2>Your Order / Pre-Token</h2>
+            <br>
+            <ul class="cart-items" id="cart-list">
+                <p class="empty-cart-msg">Your cart is empty. Add some biryani!</p>
+            </ul>
+            
+            <div class="cart-total" id="cart-total">Total: ₹0</div>
+
+            <h3>Select Order Type:</h3>
+            <br>
+            <div class="order-options">
+                <div>
+                    <input type="radio" id="dine-in" name="orderType" value="Dine-in" checked onchange="toggleAddress()">
+                    <label for="dine-in">Dine-In</label>
+                </div>
+                <div>
+                    <input type="radio" id="takeaway" name="orderType" value="Takeaway" onchange="toggleAddress()">
+                    <label for="takeaway">Takeaway</label>
+                </div>
+                <div>
+                    <input type="radio" id="delivery" name="orderType" value="Delivery" onchange="toggleAddress()">
+                    <label for="delivery">Delivery</label>
+                </div>
+            </div>
+
+            <div id="address-container">
+                <h3>Delivery Address:</h3>
+                <textarea id="delivery-address" rows="3" placeholder="Enter your full address (Hostel/Room No. or Street)"></textarea>
+            </div>
+
+            <button class="btn btn-whatsapp" onclick="checkoutWhatsApp()">🛒 Generate Bill via WhatsApp</button>
+        </div>
+    </div>
+
+    <footer>
+        <h2>Gana Mama Restaurant</h2>
+        <p>Serving the best Biryani to our beloved students and families.</p>
+        <br>
+        <p><strong>Address:</strong> 123 Food Street, Near College Campus, City - 500001</p>
+        <p><strong>Contact:</strong> +91 98765 43210</p>
+    </footer>
+
+    <script>
+        // Cart Logic
+        let cart = [];
+
+        function addToCart(itemName, price) {
+            // Check if item already exists
+            let existingItem = cart.find(item => item.name === itemName);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name: itemName, price: price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartList = document.getElementById('cart-list');
+            const totalEl = document.getElementById('cart-total');
+            
+            cartList.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<p class="empty-cart-msg">Your cart is empty. Add some biryani!</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    let itemTotal = item.price * item.qty;
+                    total += itemTotal;
+                    
+                    let li = document.createElement('li');
+                    li.innerHTML = `
+                        <span>${item.qty}x ${item.name}</span>
+                        <span>₹${itemTotal}</span>
+                    `;
+                    cartList.appendChild(li);
+                });
+            }
+            
+            totalEl.innerText = `Total: ₹${total}`;
+        }
+
+        // Toggle Delivery Address Field
+        function toggleAddress() {
+            const deliverySelected = document.getElementById('delivery').checked;
+            const addressContainer = document.getElementById('address-container');
+            if (deliverySelected) {
+                addressContainer.style.display = 'block';
+            } else {
+                addressContainer.style.display = 'none';
+            }
+        }
+
+        // WhatsApp Checkout Logic
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Please add items to your order first!");
+                return;
+            }
+
+            // Get selected order type
+            let orderType = document.querySelector('input[name="orderType"]:checked').value;
+            let address = document.getElementById('delivery-address').value;
+
+            if (orderType === 'Delivery' && address.trim() === '') {
+                alert("Please enter a delivery address.");
+                return;
+            }
+
+            // Construct WhatsApp Message
+            let text = `*NEW ORDER - GANA MAMA PRE-TOKEN* 🍗\n\n`;
+            text += `*Order Type:* ${orderType}\n`;
+            if (orderType === 'Delivery') {
+                text += `*Address:* ${address}\n`;
+            }
+            text += `\n*Items:* \n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                let itemTotal = item.price * item.qty;
+                total += itemTotal;
+                text += `- ${item.qty}x ${item.name} (₹${itemTotal})\n`;
+            });
+
+            text += `\n*Grand Total: ₹${total}*\n\n`;
+            text += `Please confirm my token/order!`;
+
+            // Replace this with the Restaurant Owner's actual WhatsApp Number
+            const ownerPhoneNumber = "918919695571"; // Country code + number without symbols
+            
+            const whatsappUrl = `https://wa.me/${ownerPhoneNumber}?text=${encodeURIComponent(text)}`;
+            
+            // Redirect to WhatsApp
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Demo Features: Dynamic Vacancy and Status
+        setInterval(() => {
+            // Randomize dine-in seats between 0 and 15 to make it look active
+            const randomVacancy = Math.floor(Math.random() * 16);
+            const vacancyBadge = document.getElementById('vacancy-count');
+            vacancyBadge.innerText = randomVacancy;
+            
+            if(randomVacancy === 0) {
+                vacancyBadge.parentElement.style.color = "red";
+                vacancyBadge.parentElement.style.borderColor = "red";
+                vacancyBadge.innerText = "FULL";
+            } else {
+                vacancyBadge.parentElement.style.color = "var(--primary-red)";
+                vacancyBadge.parentElement.style.borderColor = "var(--primary-red)";
+            }
+        }, 15000); // Updates every 15 seconds
+
+    </script>
+</body>
+</html>
