@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KMC Construction — Visakhapatnam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a7a3c;
+  --green-dark:#145f2e;
+  --green-light:#e8f5ed;
+  --green-mid:#2da055;
+  --green-glow:#3dbb6c;
+  --orange:#e36b1e;
+  --orange-dark:#c05a14;
+  --orange-light:#fdf0e6;
+  --white:#ffffff;
+  --off-white:#f7faf8;
+  --light:#eef6f1;
+  --border:#d4e8da;
+  --text:#1a2e22;
+  --text-mid:#3d5a46;
+  --text-light:#6b8c76;
+  --shadow:0 2px 16px rgba(26,122,60,.10);
+  --shadow-lg:0 8px 40px rgba(26,122,60,.15);
+  --radius:10px;
+  --tr:.25s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--light)}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+h1,h2,h3,h4{font-family:'Raleway',sans-serif;line-height:1.15}
+.serif{font-family:'Raleway',sans-serif}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:70px;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--border);
+  box-shadow:0 2px 20px rgba(26,122,60,.08);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.logo-svg{height:44px;width:auto}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{
+  padding:8px 18px;border-radius:999px;
+  font-size:13px;font-weight:700;color:var(--text-mid);
+  cursor:pointer;transition:all .25s ease;
+  border:1.5px solid transparent;background:var(--green-light);
+  letter-spacing:.2px;position:relative;overflow:hidden;
+}
+.nav-link::before{content:'';position:absolute;inset:0;background:rgba(227,107,30,.07);opacity:0;transition:opacity .25s}
+.nav-link:hover{color:var(--green);border-color:var(--orange);transform:translateY(-2px);box-shadow:0 4px 18px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.12)}
+.nav-link:hover::before{opacity:1}
+.nav-link.active{background:var(--green);color:var(--white);border-color:var(--green);box-shadow:0 4px 18px rgba(26,122,60,.3)}
+.nav-link.active:hover{background:var(--green-dark);border-color:var(--orange);box-shadow:0 6px 24px rgba(26,122,60,.35),0 0 0 2px rgba(227,107,30,.2)}
+.nav-cta{
+  padding:9px 22px;border-radius:7px;
+  background:var(--orange);color:var(--white);
+  font-size:13px;font-weight:700;cursor:pointer;
+  border:none;transition:all var(--tr);letter-spacing:.3px
+}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(227,107,30,.3)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--green);transition:all .3s;border-radius:2px}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;z-index:999;
+  background:var(--white);border-bottom:2px solid var(--border);
+  padding:1rem;flex-direction:column;gap:4px;
+  box-shadow:0 8px 24px rgba(26,122,60,.1)
+}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{text-align:left;padding:12px 16px;border-radius:8px;width:100%;font-size:14px}
+
+/* ══ HERO ══ */
+.hero{position:relative;height:100vh;min-height:580px;overflow:hidden}
+.hero-slide{position:absolute;inset:0;transition:opacity 1s ease;opacity:0}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,31,20,.88) 0%,rgba(15,31,20,.6) 55%,rgba(15,31,20,.25) 100%)}
+.hero-content{position:absolute;inset:0;display:flex;align-items:center;max-width:1280px;margin:0 auto;padding:0 3rem;padding-top:70px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:999px;padding:5px 16px;margin-bottom:1.4rem}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(227,107,30,.6)}70%{box-shadow:0 0 0 8px rgba(227,107,30,0)}}
+.hero-badge span{font-size:11px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:2px;text-transform:uppercase;font-family:monospace}
+.hero-h1{font-size:clamp(2.4rem,5.5vw,4.6rem);color:var(--white);font-weight:900;line-height:1.1;margin-bottom:1.2rem}
+.hero-h1 .g{color:#4ade80}
+.hero-h1 .o{color:var(--orange)}
+.hero-sub{color:rgba(255,255,255,.75);font-size:clamp(14px,1.5vw,17px);line-height:1.85;max-width:520px;margin-bottom:2rem;font-weight:400}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-orange{padding:14px 30px;border-radius:8px;background:var(--orange);color:var(--white);font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all var(--tr);letter-spacing:.3px}
+.btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(227,107,30,.4)}
+.btn-green{padding:14px 30px;border-radius:8px;background:var(--green);color:var(--white);font-weight:700;font-size:14px;cursor:pointer;border:none;transition:all var(--tr)}
+.btn-green:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,122,60,.3)}
+.btn-outline-w{padding:14px 30px;border-radius:8px;background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.35);font-size:14px;font-weight:600;cursor:pointer;transition:all var(--tr)}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+.btn-outline-g{padding:13px 28px;border-radius:8px;background:transparent;color:var(--green);border:1.5px solid var(--green);font-size:14px;font-weight:600;cursor:pointer;transition:all var(--tr)}
+.btn-outline-g:hover{background:var(--green-light)}
+.hero-indicators{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.hero-dot{width:8px;height:8px;border-radius:4px;border:none;cursor:pointer;background:rgba(255,255,255,.35);transition:all .3s;padding:0}
+.hero-dot.active{width:28px;background:var(--orange)}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.2);color:var(--white);width:46px;height:46px;border-radius:50%;cursor:pointer;font-size:18px;transition:all var(--tr)}
+.hero-arrow:hover{background:var(--orange);border-color:var(--orange)}
+.hero-arrow.prev{left:24px}.hero-arrow.next{right:24px}
+
+/* ══ TICKER ══ */
+.ticker{background:var(--green);padding:10px 0;overflow:hidden;border-bottom:3px solid var(--green-dark)}
+.ticker-track{display:inline-flex;white-space:nowrap;animation:ticker 30s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:18px;padding:0 28px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.ticker-sep{color:var(--orange);font-size:10px}
+
+/* ══ SECTIONS ══ */
+.section{padding:5rem 3rem}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-label{display:inline-block;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-family:monospace;color:var(--orange);border-bottom:2px solid var(--orange);padding-bottom:3px;margin-bottom:.8rem}
+.section-h2{font-size:clamp(1.8rem,3.5vw,3rem);color:var(--text);font-weight:900;line-height:1.2;margin-bottom:1rem}
+.section-h2 em{color:var(--green);font-style:italic}
+.section-sub{color:var(--text-light);font-size:15px;line-height:1.85;max-width:560px}
+.bg-white{background:var(--white)}
+.bg-off{background:var(--off-white)}
+.bg-light{background:var(--light)}
+.bg-green-dark{background:var(--green);color:var(--white)}
+
+/* ══ INTRO GRID ══ */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2.5rem}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:all var(--tr);box-shadow:var(--shadow)}
+.stat-card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.stat-card .val{font-family:'Raleway',sans-serif;font-size:2.4rem;font-weight:900;color:var(--green);line-height:1}
+.stat-card:nth-child(even) .val{color:var(--orange)}
+.stat-card .lbl{font-size:11px;color:var(--text-light);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;font-weight:700}
+.intro-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:2rem}
+
+/* ══ HOME INTRO IMAGE SIDE ══ */
+.intro-image-side{position:relative}
+.intro-image-side img{width:100%;border-radius:16px;border:1.5px solid var(--border);box-shadow:var(--shadow-lg);display:block}
+
+/* ══ SERVICES ══ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem}
+.service-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:2rem;cursor:pointer;transition:all .3s ease;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.service-card:hover{border-color:var(--orange);transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.15)}
+.service-icon{width:54px;height:54px;border-radius:12px;background:var(--green-light);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:1.2rem;transition:all var(--tr)}
+.service-card:hover .service-icon{background:var(--green);border-color:var(--green)}
+.service-card h3{color:var(--text);font-size:1.05rem;margin-bottom:.5rem;font-family:'Raleway',sans-serif;font-weight:700}
+.service-card p{color:var(--text-light);font-size:13px;line-height:1.7}
+
+/* ══ GALLERY ══ */
+.gallery-main{border-radius:14px;overflow:hidden;position:relative;height:460px;margin-bottom:14px;cursor:pointer;border:1.5px solid var(--border);box-shadow:var(--shadow-lg)}
+.gallery-main img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gallery-main:hover img{transform:scale(1.03)}
+.gallery-main-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,31,20,.5) 0%,transparent 50%);pointer-events:none}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-thumb{border-radius:8px;overflow:hidden;height:110px;cursor:pointer;border:2.5px solid transparent;transition:all var(--tr)}
+.gallery-thumb.active{border-color:var(--orange)}
+.gallery-thumb:hover{border-color:var(--green)}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-thumb:hover img{transform:scale(1.07)}
+
+/* ══ PROJECTS ══ */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem}
+.project-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s ease;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.project-card:hover{border-color:var(--orange);transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.15)}
+.project-img{height:200px;overflow:hidden;position:relative}
+.project-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.project-card:hover .project-img img{transform:scale(1.07)}
+.project-tag{position:absolute;top:12px;left:12px;background:var(--orange);color:var(--white);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.project-body{padding:1.4rem}
+.project-body h3{color:var(--text);font-size:1rem;font-weight:700;margin-bottom:.4rem;font-family:'Raleway',sans-serif}
+.project-body p{color:var(--text-light);font-size:12.5px;line-height:1.7}
+.project-meta{display:flex;gap:8px;margin-top:.8rem;flex-wrap:wrap}
+.project-meta span{font-size:11px;color:var(--green);background:var(--green-light);border:1px solid var(--border);padding:3px 9px;border-radius:999px;font-weight:600}
+
+/* ══ TEAM ══ */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:3rem}
+.team-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:2rem 1.5rem;text-align:center;transition:all .3s ease;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.team-card:hover{border-color:var(--orange);transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.15)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-mid));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 1rem;border:3px solid var(--border)}
+.team-card h3{color:var(--text);font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.team-card p{color:var(--orange);font-size:12px;font-weight:600}
+
+/* ══ TESTIMONIALS ══ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem}
+.testi-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:2rem;transition:all .3s ease;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.testi-card:hover{border-color:var(--orange);box-shadow:0 16px 48px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.15)}
+.testi-stars{color:var(--orange);font-size:15px;margin-bottom:.8rem}
+.testi-text{color:var(--text-mid);font-size:14px;line-height:1.8;font-style:italic;margin-bottom:1.2rem}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-mid));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--white);flex-shrink:0}
+.testi-name{color:var(--text);font-size:13px;font-weight:700}
+.testi-loc{color:var(--text-light);font-size:11px}
+
+/* ══ CONTACT ══ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:14px;margin-top:1.5rem}
+.contact-item{display:flex;align-items:flex-start;gap:14px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);transition:all var(--tr)}
+.contact-item:hover{border-color:var(--green)}
+.ci-icon{width:42px;height:42px;border-radius:9px;background:var(--green-light);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-label{font-size:10px;color:var(--text-light);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:3px}
+.ci-val{color:var(--text);font-size:14px;font-weight:500}
+.ci-val a{color:var(--green);text-decoration:none;font-weight:700}
+.ci-val a:hover{color:var(--orange)}
+.form-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:2.5rem;box-shadow:var(--shadow-lg)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-group label{font-size:12px;font-weight:700;color:var(--text-mid);letter-spacing:.5px}
+.form-group input,.form-group select,.form-group textarea{background:var(--off-white);border:1.5px solid var(--border);border-radius:7px;padding:11px 14px;color:var(--text);font-size:14px;font-family:'Nunito',sans-serif;transition:border-color var(--tr);outline:none;width:100%;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green);background:var(--green-light)}
+.form-group select option{background:var(--white)}
+.form-submit{width:100%;padding:14px;border-radius:8px;background:var(--orange);color:var(--white);font-weight:800;font-size:14px;cursor:pointer;border:none;transition:all var(--tr);letter-spacing:.3px;font-family:'Nunito',sans-serif}
+.form-submit:hover{background:var(--orange-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(227,107,30,.3)}
+.form-success{display:none;text-align:center;padding:3rem 2rem}
+
+/* ══ WHY CARDS ══ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:3rem}
+.why-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:all .3s ease;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.why-card:hover{border-color:var(--orange);transform:translateY(-6px);box-shadow:0 16px 48px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.15)}
+.why-icon{font-size:30px;margin-bottom:.8rem}
+.why-card h3{color:var(--text);font-size:.95rem;font-weight:700;margin-bottom:.4rem;font-family:'Raleway',sans-serif}
+.why-card p{color:var(--text-light);font-size:13px;line-height:1.7}
+
+/* ══ PROCESS ══ */
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:3rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:31px;left:calc(12.5% + 16px);right:calc(12.5% + 16px);height:2px;background:linear-gradient(to right,var(--green),rgba(26,122,60,.2));z-index:0}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:62px;height:62px;border-radius:50%;background:var(--white);border:2.5px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:'Raleway',sans-serif;font-size:1.3rem;font-weight:900;color:var(--green);margin:0 auto 1rem;box-shadow:var(--shadow)}
+.step h3{color:var(--text);font-size:.9rem;font-weight:700;margin-bottom:.3rem;font-family:'Raleway',sans-serif}
+.step p{color:var(--text-light);font-size:12px;line-height:1.6}
+
+/* ══ FAQ ══ */
+.faq-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:10px;max-width:800px}
+.faq-item{background:var(--white);border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;cursor:pointer;color:var(--text);font-size:14.5px;font-weight:600;transition:color var(--tr)}
+.faq-q:hover{color:var(--green)}
+.faq-q span{font-size:20px;color:var(--orange);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q{color:var(--green)}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.5rem 1.2rem;color:var(--text-light);font-size:14px;line-height:1.8}
+.faq-item.open .faq-a{display:block}
+
+/* ══════════════════════════════════════════ */
+/*  PREMIUM PAGE HEADER — ANIMATED GREEN BG  */
+/* ══════════════════════════════════════════ */
+.page-header{
+  padding:9rem 3rem 5rem;
+  background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 45%,var(--green-dark) 100%);
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* Animated geometric elevation lines */
+.page-header .ph-lines{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.page-header .ph-lines svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Floating green glow blobs */
+.ph-blob{
+  position:absolute;border-radius:50%;pointer-events:none;
+  animation:blobFloat 10s ease-in-out infinite;
+  filter:blur(60px);
+}
+.ph-blob-1{
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(61,187,108,.28) 0%,transparent 70%);
+  top:-180px;left:-100px;
+  animation-delay:0s;
+}
+.ph-blob-2{
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 70%);
+  bottom:-140px;right:-80px;
+  animation-delay:4s;
+}
+.ph-blob-3{
+  width:260px;height:260px;
+  background:radial-gradient(circle,rgba(227,107,30,.14) 0%,transparent 70%);
+  top:25%;right:12%;
+  animation-delay:7s;
+  filter:blur(40px);
+}
+@keyframes blobFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-28px) scale(1.07)}
+}
+
+/* Glassmorphism overlay */
+.ph-glass{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at top left,rgba(255,255,255,.06) 0%,transparent 55%),
+    radial-gradient(ellipse at bottom right,rgba(255,255,255,.04) 0%,transparent 55%);
+}
+
+/* Moving gradient animation */
+.ph-grad-anim{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(60deg,transparent 30%,rgba(61,187,108,.08) 50%,transparent 70%);
+  background-size:200% 200%;
+  animation:gradShift 8s ease-in-out infinite;
+}
+@keyframes gradShift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+.page-header-inner{max-width:1280px;margin:0 auto;position:relative;z-index:2}
+.page-header .section-label{color:#ffd180;border-color:#ffd180}
+.page-header .section-h2{color:var(--white)}
+.page-header .section-h2 em{color:#ffd180}
+.page-header .section-sub{color:rgba(255,255,255,.8)}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.6);margin-bottom:1.2rem;flex-wrap:wrap}
+.breadcrumb span{color:rgba(255,255,255,.9);cursor:pointer;font-weight:600}
+.breadcrumb span:hover{color:#ffd180}
+.breadcrumb i{color:rgba(255,255,255,.3)}
+
+/* ══════════════════════════════════════════ */
+/*  PREMIUM CONTACT STRIP ABOVE CTA          */
+/* ═════════ CONTACT + MAP SECTION ═════════ */
+
+.contact-map-section{
+padding:4rem 3rem;
+}
+
+.contact-map-grid{
+max-width:1280px;
+margin:auto;
+
+display:grid;
+grid-template-columns:380px 1fr;
+
+gap:24px;
+align-items:stretch;
+}
+
+/* LEFT SIDE */
+
+.contact-left{
+display:flex;
+flex-direction:column;
+gap:18px;
+margin-top: 10px;
+}
+
+.contact-box{
+display:flex;
+align-items:center;
+gap:16px;
+
+padding:1.4rem;
+
+border:1.5px solid var(--border);
+
+border-radius:16px;
+
+text-decoration:none;
+
+background:var(--white);
+
+transition:all .3s ease;
+
+box-shadow:0 4px 18px rgba(26,122,60,.08);
+}
+
+.contact-box:hover{
+transform:translateY(-4px);
+
+border-color:var(--green);
+
+box-shadow:
+0 12px 35px rgba(26,122,60,.16);
+}
+
+.contact-icon{
+width:58px;
+height:58px;
+
+border-radius:14px;
+
+background:var(--green-light);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:24px;
+
+flex-shrink:0;
+}
+
+.contact-label{
+font-size:11px;
+
+letter-spacing:1.5px;
+
+text-transform:uppercase;
+
+color:var(--text-light);
+
+font-weight:800;
+
+margin-bottom:5px;
+}
+
+.contact-value{
+color:var(--text);
+
+font-size:15px;
+
+font-weight:700;
+
+line-height:1.5;
+}
+
+/* RIGHT SIDE MAP */
+
+.contact-map{
+overflow:hidden;
+
+border-radius:20px;
+
+min-height:320px;
+
+border:1.5px solid var(--border);
+
+box-shadow:
+0 10px 35px rgba(26,122,60,.12);
+}
+
+.contact-map iframe{
+width:100%;
+height:100%;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.contact-map-section{
+padding:3rem 1.2rem;
+}
+
+.contact-map-grid{
+grid-template-columns:1fr;
+}
+
+.contact-map{
+min-height:260px;
+}
+
+}
+
+
+/* ══════════════════════════════════════════ */
+/*  PREMIUM CTA BAND                         */
+/* ══════════════════════════════════════════ */
+.cta-band{
+  background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 45%,var(--green-dark) 100%);
+  padding:5rem 3rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* Animated Elevation Circles */
+.cta-band::before,.cta-band::after{
+  content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+  background:rgba(255,255,255,.05);filter:blur(20px);z-index:-1;
+  animation:floatMove 10s ease-in-out infinite;
+}
+.cta-band::before{top:-180px;left:-120px}
+.cta-band::after{bottom:-180px;right:-120px;animation-delay:5s}
+@keyframes floatMove{
+  0%{transform:translateY(0px) scale(1)}
+  50%{transform:translateY(-25px) scale(1.08)}
+  100%{transform:translateY(0px) scale(1)}
+}
+
+/* Geometric animated lines */
+.cta-band .geo-lines{
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.cta-band .geo-lines svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* Floating glow orbs */
+.cta-orb{position:absolute;border-radius:50%;pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.cta-orb-1{width:400px;height:400px;background:radial-gradient(circle,rgba(227,107,30,.18) 0%,transparent 70%);top:-120px;left:-80px;animation-delay:0s}
+.cta-orb-2{width:350px;height:350px;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);bottom:-100px;right:-60px;animation-delay:3s}
+.cta-orb-3{width:200px;height:200px;background:radial-gradient(circle,rgba(227,107,30,.12) 0%,transparent 70%);top:30%;right:15%;animation-delay:6s}
+@keyframes orbFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-30px) scale(1.08)}
+}
+
+.cta-content{position:relative;z-index:1}
+.cta-heading{
+  font-family:'Raleway',sans-serif;
+  font-size:clamp(2rem,4.5vw,3.5rem);
+  font-weight:900;line-height:1.15;margin-bottom:1rem;
+  background:linear-gradient(90deg,#ffffff 0%,#4ade80 25%,#ffd180 50%,#e36b1e 70%,#ffffff 100%);
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:gradText 4s linear infinite;
+}
+@keyframes gradText{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+.cta-band p{color:rgba(255,255,255,.8);font-size:clamp(14px,1.5vw,17px);line-height:1.8;max-width:560px;margin:0 auto 2.2rem}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-btns .btn-orange{padding:16px 36px;border-radius:999px;font-size:15px;box-shadow:0 4px 24px rgba(227,107,30,.4)}
+.cta-btns .btn-orange:hover{box-shadow:0 8px 36px rgba(227,107,30,.55);transform:translateY(-3px)}
+.btn-cta-phone{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:var(--white);border:1.5px solid rgba(255,255,255,.3);padding:16px 32px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:all .25s ease;backdrop-filter:blur(8px)}
+.btn-cta-phone:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.7);transform:translateY(-3px)}
+.cta-stats{display:flex;gap:2.5rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap}
+.cta-stat{text-align:center}
+.cta-stat-val{font-family:'Raleway',sans-serif;font-size:2rem;font-weight:900;color:#fff;line-height:1}
+.cta-stat-val span{color:var(--orange)}
+.cta-stat-lbl{color:rgba(255,255,255,.55);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+
+/* ══ GLASS CARD BASE ══ */
+.glass-card{
+  background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,.6);
+  box-shadow:0 8px 32px rgba(26,122,60,.12),0 2px 8px rgba(26,122,60,.06);
+  transition:all .3s ease;
+}
+.glass-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,122,60,.18),0 0 0 2px rgba(227,107,30,.18);border-color:rgba(227,107,30,.35)}
+
+/* ══ SCROLL REVEAL ANIMATIONS ══ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .65s ease,transform .65s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .65s ease,transform .65s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* Stagger delay helpers */
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ══ PREMIUM VIDEO SECTION ══ */
+.video-section{padding:4rem 0;background:linear-gradient(180deg,#f0f8f3 0%,var(--white) 100%);overflow:hidden}
+.video-section-inner{max-width:1280px;margin:0 auto;padding:0 3rem}
+.video-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px}
+.video-section-title{display:flex;flex-direction:column;gap:4px}
+.video-row-label{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-family:monospace;color:var(--orange);border-bottom:2px solid var(--orange);padding-bottom:3px;display:inline-block}
+.video-row-heading{font-family:'Raleway',sans-serif;font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:900;color:var(--text);line-height:1.2}
+.video-row-heading em{color:var(--green);font-style:italic}
+.yt-action-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-subscribe{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:#ff0000;color:#fff;font-size:13px;font-weight:800;border:none;cursor:pointer;text-decoration:none;transition:all .25s ease;box-shadow:0 4px 16px rgba(255,0,0,.25)}
+.btn-subscribe:hover{background:#cc0000;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,0,0,.3)}
+.btn-watch-all{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:700;border:1.5px solid var(--green);cursor:pointer;text-decoration:none;transition:all .25s ease}
+.btn-watch-all:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,122,60,.3)}
+.video-scroll-outer{position:relative}
+.video-scroll-track{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-behavior:smooth;-ms-overflow-style:none;scrollbar-width:none;cursor:grab}
+.video-scroll-track:active{cursor:grabbing}
+.video-scroll-track::-webkit-scrollbar{display:none}
+.video-scroll-auto{display:flex;gap:16px;animation:videoScroll 35s linear infinite;width:max-content}
+.video-scroll-auto:hover{animation-play-state:paused}
+@keyframes videoScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.video-card{flex:0 0 280px;border-radius:16px;overflow:hidden;background:var(--white);border:1.5px solid var(--border);box-shadow:0 4px 20px rgba(26,122,60,.1);cursor:pointer;transition:all .3s ease;position:relative}
+.video-card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 20px 50px rgba(26,122,60,.2),0 0 0 2px var(--orange);border-color:var(--orange)}
+.video-thumb{position:relative;height:160px;overflow:hidden;background:var(--green-dark)}
+.video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.video-card:hover .video-thumb img{transform:scale(1.08)}
+.video-thumb-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,31,20,.55) 0%,rgba(20,95,46,.2) 100%);transition:background .3s}
+.video-card:hover .video-thumb-overlay{background:linear-gradient(135deg,rgba(15,31,20,.35) 0%,rgba(227,107,30,.15) 100%)}
+.video-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:all .3s ease}
+.video-card:hover .video-play-btn{background:var(--orange);transform:translate(-50%,-50%) scale(1.12);box-shadow:0 6px 28px rgba(227,107,30,.5)}
+.video-play-btn svg{fill:var(--green);transition:fill .3s;margin-left:3px}
+.video-card:hover .video-play-btn svg{fill:#fff}
+.video-duration{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.5px}
+.video-badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.video-body{padding:1rem}
+.video-title{color:var(--text);font-family:'Raleway',sans-serif;font-size:.92rem;font-weight:700;line-height:1.4;margin-bottom:.5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-meta{display:flex;align-items:center;justify-content:space-between}
+.video-views{color:var(--text-light);font-size:11px;font-weight:600}
+.video-channel{display:flex;align-items:center;gap:5px;color:var(--green);font-size:11px;font-weight:700}
+.video-channel-dot{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-mid));display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:800}
+.video-scroll-outer::before,.video-scroll-outer::after{content:'';position:absolute;top:0;bottom:12px;width:60px;z-index:2;pointer-events:none}
+.video-scroll-outer::before{left:0;background:linear-gradient(to right,#f0f8f3,transparent)}
+.video-scroll-outer::after{right:0;background:linear-gradient(to left,#f0f8f3,transparent)}
+.video-scroll-outer.bg-white-fade::before{background:linear-gradient(to right,var(--white),transparent)}
+.video-scroll-outer.bg-white-fade::after{background:linear-gradient(to left,var(--white),transparent)}
+.video-rows{display:flex;flex-direction:column;gap:3.5rem}
+.video-row-divider{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:0}
+
+/* ══ FOOTER ══ */
+footer{background:var(--text);color:rgba(255,255,255,.85);padding:4rem 3rem 2rem}
+.footer-inner{max-width:1280px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{color:rgba(255,255,255,.55);font-size:13.5px;line-height:1.8;margin-top:.8rem;max-width:280px}
+.footer-social{display:flex;gap:10px;margin-top:1.2rem}
+.social-btn{width:40px;height:40px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;transition:all var(--tr);color:rgba(255,255,255,.7)}
+.social-btn:hover{background:var(--orange);color:var(--white);border-color:var(--orange);transform:translateY(-2px)}
+.footer-col h4{color:var(--white);font-size:.9rem;font-weight:700;margin-bottom:1rem;letter-spacing:.5px;font-family:'Raleway',sans-serif}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links li a,.footer-links li span{color:rgba(255,255,255,.5);font-size:13px;text-decoration:none;cursor:pointer;transition:color var(--tr)}
+.footer-links li a:hover,.footer-links li span:hover{color:#4ade80}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,.4);font-size:12px}
+.footer-bottom a{color:#4ade80;text-decoration:none}
+
+/* ══ ORANGE STRIPE ══ */
+.orange-stripe{height:4px;background:linear-gradient(90deg,var(--green),var(--orange),var(--green));background-size:200% 100%;animation:stripe 4s linear infinite}
+@keyframes stripe{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+  .services-grid,.projects-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .process-steps::before{display:none}
+  .contact-strip-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  .contact-strip-inner{grid-template-columns:1fr}
+  .contact-strip{padding:2rem 1.5rem}
+}
+@media(max-width:768px){
+  nav{padding:0 1.2rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .section{padding:4rem 1.2rem}
+  .page-header{padding:8rem 1.2rem 3.5rem}
+  .intro-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .gallery-thumbs{grid-template-columns:repeat(2,1fr)}
+  .gallery-main{height:280px}
+  .services-grid,.projects-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-content{padding:0 1.2rem;padding-top:70px}
+  .hero-arrow{display:none}
+  footer{padding:3rem 1.2rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .cta-band{padding:3.5rem 1.2rem}
+  .cta-heading{font-size:1.8rem}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-stats{gap:1.5rem}
+  .video-section-inner{padding:0 1rem}
+  .video-section-header{flex-direction:column;align-items:flex-start}
+  .video-card{flex:0 0 240px}
+  .video-thumb{height:138px}
+  .yt-action-btns{flex-direction:row}
+}
+@media(max-width:480px){
+  .stat-cards{grid-template-columns:1fr 1fr}
+  .hero-btns{flex-direction:column}
+  .intro-cta,.cta-btns{flex-direction:column;align-items:stretch}
+  .process-steps{grid-template-columns:1fr}
+  .video-card{flex:0 0 220px}
+  .nav-link{padding:7px 13px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="orange-stripe"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <svg class="logo-svg" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(2,4)">
+        <polygon points="20,2 38,14 36,14 36,30 24,30 24,22 16,22 16,30 4,30 4,14 2,14" fill="none" stroke="#1a7a3c" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="20" y1="0" x2="20" y2="4" stroke="#e36b1e" stroke-width="2"/>
+        <line x1="20" y1="0" x2="14" y2="3" stroke="#e36b1e" stroke-width="1.5"/>
+        <line x1="20" y1="0" x2="26" y2="3" stroke="#e36b1e" stroke-width="1.5"/>
+        <line x1="20" y1="0" x2="10" y2="6" stroke="#e36b1e" stroke-width="1.2" opacity=".6"/>
+        <line x1="20" y1="0" x2="30" y2="6" stroke="#e36b1e" stroke-width="1.2" opacity=".6"/>
+      </g>
+      <text x="46" y="38" font-family="Raleway,sans-serif" font-weight="900" font-size="34" fill="#1a7a3c">K</text>
+      <text x="72" y="38" font-family="Raleway,sans-serif" font-weight="900" font-size="34" fill="#e36b1e">MC</text>
+      <text x="48" y="47" font-family="Raleway,sans-serif" font-weight="700" font-size="11.5" fill="#1a7a3c" letter-spacing="2">construction</text>
+    </svg>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('about')">About</button>
+    <button class="nav-link" onclick="showPage('services')">Services</button>
+    <button class="nav-link" onclick="showPage('projects')">Projects</button>
+    <button class="nav-link" onclick="showPage('gallery-page')">Gallery</button>
+    <button class="nav-link" onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('contact')">Get a Quote</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-link" onclick="showPage('home');closeMenu()">Home</button>
+  <button class="nav-link" onclick="showPage('about');closeMenu()">About</button>
+  <button class="nav-link" onclick="showPage('services');closeMenu()">Services</button>
+  <button class="nav-link" onclick="showPage('projects');closeMenu()">Projects</button>
+  <button class="nav-link" onclick="showPage('gallery-page');closeMenu()">Gallery</button>
+  <button class="nav-link" onclick="showPage('contact');closeMenu()">Contact</button>
+  <button class="nav-cta" style="border-radius:8px;margin-top:8px" onclick="showPage('contact');closeMenu()">Get a Quote</button>
+</div>
+
+
+<!-- ════════════════ HOME ════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <section class="hero">
+    <div class="hero-slide active" id="slide-0">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1600&auto=format&fit=crop&q=80" alt="KMC Construction"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" id="slide-1">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600&auto=format&fit=crop&q=80" alt="KMC Construction"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-slide" id="slide-2">
+      <img src="https://images.unsplash.com/photo-1626885930974-4b69aa21bbf9?w=1600&auto=format&fit=crop&q=80" alt="KMC Construction"/>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div><span id="slide-tag">Building Vizag's Future</span></div>
+        <h1 class="hero-h1" id="slide-heading">We Build<br/><span class="g">Beautiful</span> &amp; <span class="o">Affordable</span><br/>Buildings.</h1>
+        <p class="hero-sub" id="slide-sub">KMC Construction — Visakhapatnam's trusted construction partner. Quality craftsmanship, transparent pricing, and on-time delivery since our establishment.</p>
+        <div class="hero-btns">
+          <button class="btn-orange" onclick="showPage('contact')">Get a Free Quote →</button>
+          <button class="btn-outline-w" onclick="showPage('projects')">View Our Projects</button>
+        </div>
+      </div>
+    </div>
+    <button class="hero-arrow prev" onclick="changeSlide(-1)">‹</button>
+    <button class="hero-arrow next" onclick="changeSlide(1)">›</button>
+    <div class="hero-indicators">
+      <button class="hero-dot active" onclick="goSlide(0)"></button>
+      <button class="hero-dot" onclick="goSlide(1)"></button>
+      <button class="hero-dot" onclick="goSlide(2)"></button>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item">Residential Construction <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Commercial Buildings <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Interior Design <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Renovation &amp; Remodelling <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Gajuwaka · Visakhapatnam <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Quality Guaranteed <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">On-Time Delivery <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Residential Construction <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Commercial Buildings <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Interior Design <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Renovation &amp; Remodelling <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Gajuwaka · Visakhapatnam <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">Quality Guaranteed <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">On-Time Delivery <span class="ticker-sep">◆</span></span>
+    </div>
+  </div>
+
+  <!-- INTRODUCTION — CLEAN (no map, no quick-contact) -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="reveal-left">
+          <div class="section-label">About KMC Construction</div>
+          <h2 class="section-h2">Vizag's Trusted<br/><em>Construction Partner</em></h2>
+          <p class="section-sub" style="margin-top:.8rem">KMC Construction is a Visakhapatnam-based company committed to building beautiful and affordable structures. We combine innovative methods with high-quality materials and state-of-the-art equipment to deliver projects that exceed expectations.</p>
+          <p class="section-sub" style="margin-top:1rem">We believe in utmost integrity and transparency — honest communication, fair pricing, and ethical practices at every step, making quality construction accessible to everyone in Vizag.</p>
+          <div class="intro-cta">
+            <button class="btn-green" onclick="showPage('about')">Our Story →</button>
+            <button class="btn-outline-g" onclick="showPage('services')">Our Services</button>
+          </div>
+          <div class="stat-cards">
+            <div class="stat-card reveal d1"><div class="val">500+</div><div class="lbl">Projects Completed</div></div>
+            <div class="stat-card reveal d2"><div class="val">10+</div><div class="lbl">Years Experience</div></div>
+            <div class="stat-card reveal d3"><div class="val">350+</div><div class="lbl">Happy Clients</div></div>
+            <div class="stat-card reveal d4"><div class="val">100%</div><div class="lbl">Quality Assured</div></div>
+          </div>
+        </div>
+        <div class="intro-image-side reveal-right">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop&q=80" alt="KMC Construction — Premium Build Quality"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section bg-off">
+    <div class="section-inner">
+      <div style="text-align:center;max-width:600px;margin:0 auto" class="reveal">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-h2">Our Core <em>Services</em></h2>
+        <p class="section-sub" style="margin:0 auto">From foundations to finishes — comprehensive construction under one trusted name in Visakhapatnam.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal d1"><div class="service-icon">🏠</div><h3>Residential Construction</h3><p>Custom homes, villas, and apartments built to your exact specifications with premium materials and superior finish quality.</p></div>
+        <div class="service-card reveal d2"><div class="service-icon">🏢</div><h3>Commercial Buildings</h3><p>Office complexes, retail spaces, and commercial establishments designed for functionality and modern aesthetics.</p></div>
+        <div class="service-card reveal d3"><div class="service-icon">🔨</div><h3>Renovation &amp; Remodelling</h3><p>Transform your existing space — structural changes, extensions, facade upgrades, and complete property makeovers.</p></div>
+        <div class="service-card reveal d4"><div class="service-icon">🎨</div><h3>Interior Design</h3><p>End-to-end interior design — flooring, ceiling, modular kitchens, wardrobes, and complete décor solutions.</p></div>
+        <div class="service-card reveal d5"><div class="service-icon">🏗️</div><h3>Civil Contracting</h3><p>RCC structures, waterproofing, compound walls, and all major civil engineering works by experienced contractors.</p></div>
+        <div class="service-card reveal d6"><div class="service-icon">⚡</div><h3>Electrical &amp; Plumbing</h3><p>Complete MEP services — electrical wiring, plumbing, sanitation, and all utility installations by certified professionals.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-green" onclick="showPage('services')">Explore All Services →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR JOURNEY -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div style="text-align:center;max-width:700px;margin:0 auto 3rem" class="reveal">
+        <div class="section-label">Our Journey</div>
+        <h2 class="section-h2">Built on a Foundation of<br/><em>Trust &amp; Excellence</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px">
+        <div class="reveal d1" style="background:var(--white);border:1.5px solid var(--border);border-left:5px solid var(--green);border-radius:14px;padding:1.8rem;box-shadow:var(--shadow)">
+          <div style="color:var(--orange);font-size:13px;font-weight:800;margin-bottom:.7rem">EST. 2010</div>
+          <h3 style="color:var(--green);margin-bottom:.6rem;font-size:1.1rem">Company Founded</h3>
+          <p style="color:var(--text-light);line-height:1.8;font-size:14px">KMC Construction started in Gajuwaka, Visakhapatnam with a mission to provide quality and affordable construction.</p>
+        </div>
+        <div class="reveal d2" style="background:var(--white);border:1.5px solid var(--border);border-left:5px solid var(--orange);border-radius:14px;padding:1.8rem;box-shadow:var(--shadow)">
+          <div style="color:var(--orange);font-size:13px;font-weight:800;margin-bottom:.7rem">2013</div>
+          <h3 style="color:var(--green);margin-bottom:.6rem;font-size:1.1rem">First 100 Homes</h3>
+          <p style="color:var(--text-light);line-height:1.8;font-size:14px">Successfully completed 100+ residential projects across Visakhapatnam with trusted workmanship and quality.</p>
+        </div>
+        <div class="reveal d3" style="background:var(--white);border:1.5px solid var(--border);border-left:5px solid var(--green);border-radius:14px;padding:1.8rem;box-shadow:var(--shadow)">
+          <div style="color:var(--orange);font-size:13px;font-weight:800;margin-bottom:.7rem">2017</div>
+          <h3 style="color:var(--green);margin-bottom:.6rem;font-size:1.1rem">Commercial Expansion</h3>
+          <p style="color:var(--text-light);line-height:1.8;font-size:14px">Expanded into commercial construction, office spaces, and retail building projects.</p>
+        </div>
+        <div class="reveal d4" style="background:var(--white);border:1.5px solid var(--border);border-left:5px solid var(--orange);border-radius:14px;padding:1.8rem;box-shadow:var(--shadow)">
+          <div style="color:var(--orange);font-size:13px;font-weight:800;margin-bottom:.7rem">NOW</div>
+          <h3 style="color:var(--green);margin-bottom:.6rem;font-size:1.1rem">500+ Projects</h3>
+          <p style="color:var(--text-light);line-height:1.8;font-size:14px">Today KMC Construction proudly stands as one of Visakhapatnam's trusted construction companies with 500+ completed projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM VIDEO SECTION -->
+  <section class="video-section">
+    <div class="video-section-inner">
+      <div class="video-rows">
+        <!-- ROW 1 -->
+        <div class="reveal">
+          <div class="video-section-header">
+            <div class="video-section-title">
+              <span class="video-row-label">YouTube Channel</span>
+              <h2 class="video-row-heading">Latest <em>Videos</em></h2>
+            </div>
+            <div class="yt-action-btns">
+              <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="btn-subscribe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.388.566a2.997 2.997 0 0 0-2.11 2.12A31.05 31.05 0 0 0 0 12a31.05 31.05 0 0 0 .502 5.814 2.997 2.997 0 0 0 2.11 2.12C4.495 20.5 12 20.5 12 20.5s7.505 0 9.388-.566a2.997 2.997 0 0 0 2.11-2.12A31.05 31.05 0 0 0 24 12a31.05 31.05 0 0 0-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z"/></svg>
+                Subscribe
+              </a>
+              <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="btn-watch-all">Watch All →</a>
+            </div>
+          </div>
+          <div class="video-scroll-outer">
+            <div class="video-scroll-track" id="row1">
+              <div class="video-scroll-auto" id="row1-inner">
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/mqdefault.jpg" alt="KMC" onerror="this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&auto=format&fit=crop&q=80'"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">4:32</div><div class="video-badge">New</div></div>
+                  <div class="video-body"><div class="video-title">KMC Construction — New Residential Project Vizag 2024</div><div class="video-meta"><span class="video-views">12K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&auto=format&fit=crop&q=80" alt="Foundation"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">6:18</div></div>
+                  <div class="video-body"><div class="video-title">Foundation to Roof — Complete Build Process Timelapse</div><div class="video-meta"><span class="video-views">8.4K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&auto=format&fit=crop&q=80" alt="Interior"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">3:55</div></div>
+                  <div class="video-body"><div class="video-title">Luxury Interior Design — Madhurawada Villa Transformation</div><div class="video-meta"><span class="video-views">5.2K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=80" alt="Villa"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">7:04</div><div class="video-badge">Top</div></div>
+                  <div class="video-body"><div class="video-title">4BHK Dream Villa — Complete Construction Journey in Vizag</div><div class="video-meta"><span class="video-views">22K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&auto=format&fit=crop&q=80" alt="Duplex"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">5:12</div></div>
+                  <div class="video-body"><div class="video-title">Modern Duplex Home — Gajuwaka Site Walkthrough</div><div class="video-meta"><span class="video-views">9.8K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <!-- Duplicates for infinite loop -->
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&auto=format&fit=crop&q=80" alt="Construction"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">4:32</div><div class="video-badge">New</div></div>
+                  <div class="video-body"><div class="video-title">KMC Construction — New Residential Project Vizag 2024</div><div class="video-meta"><span class="video-views">12K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&auto=format&fit=crop&q=80" alt="Foundation"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">6:18</div></div>
+                  <div class="video-body"><div class="video-title">Foundation to Roof — Complete Build Process Timelapse</div><div class="video-meta"><span class="video-views">8.4K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card">
+                  <div class="video-thumb"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&auto=format&fit=crop&q=80" alt="Interior"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">3:55</div></div>
+                  <div class="video-body"><div class="video-title">Luxury Interior Design — Madhurawada Villa Transformation</div><div class="video-meta"><span class="video-views">5.2K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-row-divider"></div>
+
+        <!-- ROW 2 -->
+        <div class="reveal">
+          <div class="video-section-header">
+            <div class="video-section-title">
+              <span class="video-row-label">Most Watched</span>
+              <h2 class="video-row-heading">Trending <em>Projects</em></h2>
+            </div>
+            <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="btn-watch-all">View Channel →</a>
+          </div>
+          <div class="video-scroll-outer bg-white-fade">
+            <div class="video-scroll-track" id="row2">
+              <div class="video-scroll-auto" style="animation-direction:reverse;animation-duration:40s">
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&auto=format&fit=crop&q=80" alt="House"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">8:23</div><div class="video-badge" style="background:var(--green)">🔥 Hot</div></div><div class="video-body"><div class="video-title">Independent House G+2 — Rushikonda Build Log</div><div class="video-meta"><span class="video-views">34K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&auto=format&fit=crop&q=80" alt="Commercial"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">5:47</div></div><div class="video-body"><div class="video-title">Commercial Office Complex — Dwaraka Nagar Progress</div><div class="video-meta"><span class="video-views">18K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop&q=80" alt="Renovation"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">4:55</div></div><div class="video-body"><div class="video-title">30-Year-Old House Renovation — Before &amp; After Vizag</div><div class="video-meta"><span class="video-views">27K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1626885930974-4b69aa21bbf9?w=400&auto=format&fit=crop&q=80" alt="Site"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">9:12</div><div class="video-badge" style="background:var(--green)">🔥 Hot</div></div><div class="video-body"><div class="video-title">KMC Site Tour — 500+ Projects Achievement Special</div><div class="video-meta"><span class="video-views">51K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=80" alt="Luxury"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">6:30</div></div><div class="video-body"><div class="video-title">Luxury Rooftop Terrace Build — Stunning Vizag Skyline View</div><div class="video-meta"><span class="video-views">16K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <!-- Loop clones -->
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&auto=format&fit=crop&q=80" alt="House"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">8:23</div><div class="video-badge" style="background:var(--green)">🔥 Hot</div></div><div class="video-body"><div class="video-title">Independent House G+2 — Rushikonda Build Log</div><div class="video-meta"><span class="video-views">34K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&auto=format&fit=crop&q=80" alt="Commercial"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">5:47</div></div><div class="video-body"><div class="video-title">Commercial Office Complex — Dwaraka Nagar Progress</div><div class="video-meta"><span class="video-views">18K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop&q=80" alt="Renovation"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">4:55</div></div><div class="video-body"><div class="video-title">30-Year-Old House Renovation — Before &amp; After Vizag</div><div class="video-meta"><span class="video-views">27K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-row-divider"></div>
+
+        <!-- ROW 3 -->
+        <div class="reveal">
+          <div class="video-section-header">
+            <div class="video-section-title">
+              <span class="video-row-label">Live Updates</span>
+              <h2 class="video-row-heading">Site <em>Updates</em></h2>
+            </div>
+            <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="btn-watch-all">See All Updates →</a>
+          </div>
+          <div class="video-scroll-outer">
+            <div class="video-scroll-track" id="row3">
+              <div class="video-scroll-auto" style="animation-duration:28s">
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&auto=format&fit=crop&q=80" alt="Update"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">2:15</div><div class="video-badge" style="background:#e00">🔴 Live</div></div><div class="video-body"><div class="video-title">Week 12 Site Update — MVP Colony Residential Project</div><div class="video-meta"><span class="video-views">3.1K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=80" alt="Update 2"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">3:40</div></div><div class="video-body"><div class="video-title">Roofing Complete — Gajuwaka Project Milestone</div><div class="video-meta"><span class="video-views">2.7K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&auto=format&fit=crop&q=80" alt="Update 3"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">1:58</div></div><div class="video-body"><div class="video-title">Foundation Casting Day — Timelapse + Progress</div><div class="video-meta"><span class="video-views">4.4K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&auto=format&fit=crop&q=80" alt="Update 4"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">5:22</div><div class="video-badge" style="background:#e00">🔴 Live</div></div><div class="video-body"><div class="video-title">Interior Fitout Progress — Handover in 30 Days!</div><div class="video-meta"><span class="video-views">6.8K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop&q=80" alt="Update 5"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">2:50</div></div><div class="video-body"><div class="video-title">Handover Day — Happy Client Final Walkthrough</div><div class="video-meta"><span class="video-views">11K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <!-- Loop clones -->
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&auto=format&fit=crop&q=80" alt="Update"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">2:15</div><div class="video-badge" style="background:#e00">🔴 Live</div></div><div class="video-body"><div class="video-title">Week 12 Site Update — MVP Colony Residential Project</div><div class="video-meta"><span class="video-views">3.1K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&auto=format&fit=crop&q=80" alt="Update 2"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">3:40</div></div><div class="video-body"><div class="video-title">Roofing Complete — Gajuwaka Project Milestone</div><div class="video-meta"><span class="video-views">2.7K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+                <a href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" class="video-card"><div class="video-thumb"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=400&auto=format&fit=crop&q=80" alt="Update 3"/><div class="video-thumb-overlay"></div><div class="video-play-btn"><svg width="18" height="18" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><div class="video-duration">1:58</div></div><div class="video-body"><div class="video-title">Foundation Casting Day — Timelapse + Progress</div><div class="video-meta"><span class="video-views">4.4K views</span><span class="video-channel"><span class="video-channel-dot">K</span>KMC</span></div></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM CONTACT STRIP — above CTA -->
+  <!-- PREMIUM CONTACT + MAP SECTION -->
+
+<section class="contact-map-section">
+<span class="video-row-label">Contact us</span>
+  <div class="contact-map-grid">
+
+
+<!-- LEFT SIDE -->
+<div class="contact-left">
+
+  <!-- PHONE -->
+  <a href="tel:+918919695571" class="contact-box">
+
+    <div class="contact-icon">📞</div>
+
+    <div>
+      <div class="contact-label">
+        Phone / WhatsApp
+      </div>
+
+      <div class="contact-value">
+        +91 89196 95571
+      </div>
+    </div>
+
+  </a>
+
+  <!-- EMAIL -->
+  <a href="mailto:info@zigzex.com" class="contact-box">
+
+    <div class="contact-icon">✉️</div>
+
+    <div>
+      <div class="contact-label">
+        Email Address
+      </div>
+
+      <div class="contact-value">
+        info@zigzex.com
+      </div>
+    </div>
+
+  </a>
+
+  <!-- LOCATION -->
+  <div class="contact-box">
+
+    <div class="contact-icon">📍</div>
+
+    <div>
+      <div class="contact-label">
+        Office Location
+      </div>
+
+      <div class="contact-value">
+        Gajuwaka, Visakhapatnam
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- RIGHT SIDE MAP -->
+<div class="contact-map">
+
+  <iframe
+    src="https://maps.google.com/maps?q=Gajuwaka%20Visakhapatnam&t=&z=13&ie=UTF8&iwloc=&output=embed"
+    width="100%"
+    height="100%"
+    style="border:0"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+
+</div>
+
+
+  </div>
+
+</section>
+
+
+  <!-- PREMIUM CTA BAND -->
+  <div class="cta-band">
+    <div class="geo-lines">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <line x1="-100" y1="80" x2="500" y2="320" stroke="rgba(255,255,255,.05)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;80,0;0,0" dur="12s" repeatCount="indefinite"/></line>
+        <line x1="200" y1="0" x2="800" y2="400" stroke="rgba(227,107,30,.08)" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0,0;-50,0;0,0" dur="9s" repeatCount="indefinite"/></line>
+        <line x1="600" y1="0" x2="1100" y2="400" stroke="rgba(255,255,255,.04)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;60,0;0,0" dur="15s" repeatCount="indefinite"/></line>
+        <line x1="900" y1="50" x2="1540" y2="380" stroke="rgba(227,107,30,.06)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;-40,0;0,0" dur="11s" repeatCount="indefinite"/></line>
+        <circle cx="720" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"><animate attributeName="r" values="160;200;160" dur="8s" repeatCount="indefinite"/></circle>
+        <circle cx="200" cy="350" r="100" fill="none" stroke="rgba(227,107,30,.06)" stroke-width="1"><animate attributeName="r" values="90;120;90" dur="6s" repeatCount="indefinite"/></circle>
+        <line x1="1100" y1="0" x2="700" y2="400" stroke="rgba(61,187,108,.05)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;30,0;0,0" dur="14s" repeatCount="indefinite"/></line>
+      </svg>
+    </div>
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <div class="cta-orb cta-orb-3"></div>
+    <div class="cta-content">
+      <h2 class="cta-heading">Ready to Build Your Dream?</h2>
+      <p>Get in touch today for a free consultation and no-obligation quote. Let's bring your vision to life across Visakhapatnam.</p>
+      <div class="cta-btns">
+        <button class="btn-orange" onclick="showPage('contact')">📋 Get a Free Quote</button>
+        <a href="tel:+918919695571" class="btn-cta-phone">📞 +91 89196 95571</a>
+      </div>
+      <div class="cta-stats">
+        <div class="cta-stat"><div class="cta-stat-val">500<span>+</span></div><div class="cta-stat-lbl">Projects Done</div></div>
+        <div class="cta-stat"><div class="cta-stat-val">10<span>+</span></div><div class="cta-stat-lbl">Years Active</div></div>
+        <div class="cta-stat"><div class="cta-stat-val">350<span>+</span></div><div class="cta-stat-lbl">Happy Clients</div></div>
+        <div class="cta-stat"><div class="cta-stat-val">100<span>%</span></div><div class="cta-stat-lbl">Quality</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <!-- Animated background elements -->
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="ph-blob ph-blob-3"></div>
+    <div class="ph-glass"></div>
+    <div class="ph-grad-anim"></div>
+    <div class="ph-lines">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <line x1="0" y1="60" x2="600" y2="300" stroke="rgba(255,255,255,.06)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;60,0;0,0" dur="10s" repeatCount="indefinite"/></line>
+        <line x1="300" y1="0" x2="900" y2="360" stroke="rgba(227,107,30,.07)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;-40,0;0,0" dur="8s" repeatCount="indefinite"/></line>
+        <line x1="800" y1="0" x2="1440" y2="280" stroke="rgba(255,255,255,.04)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;50,0;0,0" dur="13s" repeatCount="indefinite"/></line>
+        <circle cx="1200" cy="80" r="120" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"><animate attributeName="r" values="100;140;100" dur="7s" repeatCount="indefinite"/></circle>
+        <circle cx="100" cy="280" r="80" fill="none" stroke="rgba(227,107,30,.06)" stroke-width="1"><animate attributeName="r" values="70;100;70" dur="5s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i>›</i><span style="cursor:default;color:rgba(255,255,255,.6)">About Us</span></div>
+      <div class="section-label">Who We Are</div>
+      <h1 class="section-h2" style="font-size:clamp(2rem,4vw,3.5rem)">Building Vizag's Future<br/><em>One Project at a Time</em></h1>
+      <p class="section-sub" style="margin-top:.8rem;max-width:600px">KMC Construction — combining innovation, integrity, and craftsmanship to build beautiful, affordable structures across Visakhapatnam.</p>
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="intro-grid">
+        <div class="reveal-left">
+          <div class="section-label">Our Mission</div>
+          <h2 class="section-h2" style="font-size:2rem">Integrity &amp; Quality<br/><em>In Every Brick</em></h2>
+          <p class="section-sub" style="margin-top:.8rem">We believe quality construction should be accessible to everyone. Our mission is to deliver world-class construction at honest, transparent pricing — with no compromises on materials, safety, or timeline.</p>
+          <p class="section-sub" style="margin-top:1rem">Every project is treated as if we were building for our own family. That philosophy drives every decision — from material selection to final handover.</p>
+        </div>
+        <div class="reveal-right"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&auto=format&fit=crop&q=80" alt="KMC Construction Team" style="width:100%;border-radius:14px;border:1.5px solid var(--border);box-shadow:var(--shadow-lg)"/></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-off">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal"><div class="section-label">Why Choose Us</div><h2 class="section-h2">Our <em>Commitments</em></h2></div>
+      <div class="why-grid">
+        <div class="why-card reveal d1"><div class="why-icon">🏆</div><h3>Proven Quality</h3><p>We use best quality products and high-end equipment to ensure every structure stands the test of time.</p></div>
+        <div class="why-card reveal d2"><div class="why-icon">💰</div><h3>Affordable Pricing</h3><p>Budget-conscious construction without compromising quality — making construction accessible to all budgets.</p></div>
+        <div class="why-card reveal d3"><div class="why-icon">🤝</div><h3>Transparent Dealings</h3><p>Honest communication, clear contracts, and no hidden costs at any stage of your project.</p></div>
+        <div class="why-card reveal d4"><div class="why-icon">⏱️</div><h3>On-Time Delivery</h3><p>Projects meticulously planned and executed to meet agreed-upon deadlines every single time.</p></div>
+        <div class="why-card reveal d5"><div class="why-icon">🔬</div><h3>Innovative Methods</h3><p>Constant adoption of modern construction techniques, tools, and materials for superior outcomes.</p></div>
+        <div class="why-card reveal d6"><div class="why-icon">🛡️</div><h3>Solid Experience</h3><p>Over a decade of hands-on construction experience in Visakhapatnam across all segments.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:3rem" class="reveal"><div class="section-label">Our Process</div><h2 class="section-h2">How We <em>Work</em></h2></div>
+      <div class="process-steps">
+        <div class="step reveal d1"><div class="step-num">01</div><h3>Consultation</h3><p>Free initial consultation to understand your vision, requirements, and budget.</p></div>
+        <div class="step reveal d2"><div class="step-num">02</div><h3>Planning &amp; Design</h3><p>Detailed architectural plans, material selection, and transparent cost estimate.</p></div>
+        <div class="step reveal d3"><div class="step-num">03</div><h3>Construction</h3><p>Expert execution with quality checks at every stage and regular progress updates.</p></div>
+        <div class="step reveal d4"><div class="step-num">04</div><h3>Handover</h3><p>Final inspection, snag resolution, and complete handover of your dream project.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-off">
+    <div class="section-inner">
+      <div style="margin-bottom:3rem" class="reveal"><div class="section-label">Our Team</div><h2 class="section-h2">Meet the <em>Experts</em></h2></div>
+      <div class="team-grid">
+        <div class="team-card reveal d1"><div class="team-avatar">👷</div><h3>K. Mohan Rao</h3><p>Founder &amp; Director</p></div>
+        <div class="team-card reveal d2"><div class="team-avatar">🏗️</div><h3>Ravi Shankar</h3><p>Chief Civil Engineer</p></div>
+        <div class="team-card reveal d3"><div class="team-avatar">🎨</div><h3>Anitha Devi</h3><p>Interior Design Head</p></div>
+        <div class="team-card reveal d4"><div class="team-avatar">📐</div><h3>Prasad Kumar</h3><p>Project Manager</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP before CTA -->
+  <div class="contact-strip">
+    <div class="contact-strip-bg"></div>
+    <div class="contact-strip-inner">
+      <a href="tel:+918919695571" class="cs-card"><div class="cs-icon-wrap">📞</div><div><div class="cs-label">Phone / WhatsApp</div><div class="cs-value">+91 89196 95571</div></div></a>
+      <a href="mailto:info@zigzex.com" class="cs-card"><div class="cs-icon-wrap">✉️</div><div><div class="cs-label">Email Us</div><div class="cs-value">info@zigzex.com</div></div></a>
+      <div class="cs-card" onclick="showPage('contact')" style="cursor:pointer"><div class="cs-icon-wrap">📍</div><div><div class="cs-label">Our Office</div><div class="cs-value">Gajuwaka, Visakhapatnam</div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="geo-lines"><svg viewBox="0 0 1440 400" preserveAspectRatio="none"><line x1="-100" y1="80" x2="500" y2="320" stroke="rgba(255,255,255,.05)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;80,0;0,0" dur="12s" repeatCount="indefinite"/></line><line x1="200" y1="0" x2="800" y2="400" stroke="rgba(227,107,30,.08)" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0,0;-50,0;0,0" dur="9s" repeatCount="indefinite"/></line><circle cx="720" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"><animate attributeName="r" values="160;200;160" dur="8s" repeatCount="indefinite"/></circle></svg></div>
+    <div class="cta-orb cta-orb-1"></div><div class="cta-orb cta-orb-2"></div>
+    <div class="cta-content"><h2 class="cta-heading">Let's Build Together</h2><p>Reach out to discuss your project. We'd love to help bring your vision to life.</p><div class="cta-btns"><button class="btn-orange" onclick="showPage('contact')">Contact Us Today →</button></div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════ SERVICES ════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-header">
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="ph-blob ph-blob-3"></div>
+    <div class="ph-glass"></div>
+    <div class="ph-grad-anim"></div>
+    <div class="ph-lines">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <line x1="100" y1="0" x2="700" y2="360" stroke="rgba(255,255,255,.05)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;-60,0;0,0" dur="11s" repeatCount="indefinite"/></line>
+        <line x1="500" y1="0" x2="1100" y2="360" stroke="rgba(227,107,30,.07)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;50,0;0,0" dur="9s" repeatCount="indefinite"/></line>
+        <line x1="1000" y1="30" x2="400" y2="360" stroke="rgba(255,255,255,.04)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;-30,0;0,0" dur="14s" repeatCount="indefinite"/></line>
+        <circle cx="300" cy="100" r="130" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"><animate attributeName="r" values="110;150;110" dur="8s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i>›</i><span style="cursor:default;color:rgba(255,255,255,.6)">Services</span></div>
+      <div class="section-label">What We Offer</div>
+      <h1 class="section-h2" style="font-size:clamp(2rem,4vw,3.5rem)">Construction Services<br/>Tailored for <em>Your Needs</em></h1>
+      <p class="section-sub" style="margin-top:.8rem">Comprehensive construction solutions — from ground-up builds to complete interior finishes — all under one trusted name in Visakhapatnam.</p>
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="services-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+        <div class="service-card reveal d1"><div class="service-icon">🏠</div><h3>Residential Construction</h3><p>Independent houses, villas, duplexes, and residential apartments with premium materials, precise engineering, and beautiful finishes.</p></div>
+        <div class="service-card reveal d2"><div class="service-icon">🏢</div><h3>Commercial Buildings</h3><p>Office complexes, retail spaces, showrooms, and commercial establishments designed for maximum utility and durability.</p></div>
+        <div class="service-card reveal d3"><div class="service-icon">🔨</div><h3>Renovation &amp; Remodelling</h3><p>Structural modifications, room additions, facade upgrades, and complete property transformations done right.</p></div>
+        <div class="service-card reveal d4"><div class="service-icon">🎨</div><h3>Interior Design &amp; Execution</h3><p>False ceilings, flooring, modular kitchens, wardrobes, lighting, wallpapers, and complete turnkey interior solutions.</p></div>
+        <div class="service-card reveal d5"><div class="service-icon">🏗️</div><h3>Civil Contracting</h3><p>RCC framing, waterproofing, compound walls, retaining walls, and all civil engineering works by experienced contractors.</p></div>
+        <div class="service-card reveal d6"><div class="service-icon">⚡</div><h3>Electrical &amp; Plumbing</h3><p>Complete MEP services — electrical wiring, plumbing, water supply, drainage, and sanitation systems by certified professionals.</p></div>
+        <div class="service-card reveal d1"><div class="service-icon">🪟</div><h3>Doors, Windows &amp; Glazing</h3><p>UPVC windows, aluminium partitions, glass facades, automatic doors, and custom joinery solutions.</p></div>
+        <div class="service-card reveal d2"><div class="service-icon">🏡</div><h3>Landscaping &amp; Exteriors</h3><p>Gardens, driveways, parking, compound walls, painting, weatherproofing, and all exterior finishing services.</p></div>
+        <div class="service-card reveal d3"><div class="service-icon">📐</div><h3>Architectural Planning</h3><p>Expert drawings, structural designs, 3D visualisations, and statutory approval assistance for your project.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-off">
+    <div class="section-inner">
+      <div style="text-align:center;margin-bottom:2.5rem" class="reveal"><div class="section-label">FAQ</div><h2 class="section-h2">Frequently Asked <em>Questions</em></h2></div>
+      <div class="faq-list" style="margin:0 auto">
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you provide free estimates? <span>+</span></div><div class="faq-a">Yes! We offer a completely free consultation and cost estimate for all projects. Contact us to schedule a site visit and discussion at no charge.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What areas do you serve in Visakhapatnam? <span>+</span></div><div class="faq-a">We serve all areas across Visakhapatnam including Gajuwaka, Dwaraka Nagar, MVP Colony, Madhurawada, Rushikonda, Seethammadhara, and surrounding districts.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does a typical residential project take? <span>+</span></div><div class="faq-a">A standard 1,200–1,500 sq ft home typically takes 8–12 months from foundation to handover. Timelines vary based on design complexity. We always provide a detailed project schedule upfront.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you handle government approvals and permits? <span>+</span></div><div class="faq-a">Yes, we assist with all statutory approvals, VUDA/GVMC permits, and other required clearances as part of our comprehensive service offering.</div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What payment structure do you follow? <span>+</span></div><div class="faq-a">We follow a stage-wise payment structure linked to construction milestones — foundation, superstructure, roofing, and finishing. This ensures full transparency and protects both parties.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div class="contact-strip-bg"></div>
+    <div class="contact-strip-inner">
+      <a href="tel:+918919695571" class="cs-card"><div class="cs-icon-wrap">📞</div><div><div class="cs-label">Phone / WhatsApp</div><div class="cs-value">+91 89196 95571</div></div></a>
+      <a href="mailto:info@zigzex.com" class="cs-card"><div class="cs-icon-wrap">✉️</div><div><div class="cs-label">Email Us</div><div class="cs-value">info@zigzex.com</div></div></a>
+      <div class="cs-card" onclick="showPage('contact')" style="cursor:pointer"><div class="cs-icon-wrap">📍</div><div><div class="cs-label">Our Office</div><div class="cs-value">Gajuwaka, Visakhapatnam</div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="geo-lines"><svg viewBox="0 0 1440 400" preserveAspectRatio="none"><line x1="-100" y1="80" x2="500" y2="320" stroke="rgba(255,255,255,.05)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;80,0;0,0" dur="12s" repeatCount="indefinite"/></line><line x1="200" y1="0" x2="800" y2="400" stroke="rgba(227,107,30,.08)" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0,0;-50,0;0,0" dur="9s" repeatCount="indefinite"/></line><circle cx="720" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"><animate attributeName="r" values="160;200;160" dur="8s" repeatCount="indefinite"/></circle></svg></div>
+    <div class="cta-orb cta-orb-1"></div><div class="cta-orb cta-orb-2"></div>
+    <div class="cta-content"><h2 class="cta-heading">Need a Custom Service?</h2><p>Tell us what you need and we'll craft the perfect solution for your project.</p><div class="cta-btns"><button class="btn-orange" onclick="showPage('contact')">Request a Quote →</button></div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════ PROJECTS ════════════════ -->
+<div class="page" id="page-projects">
+  <div class="page-header">
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="ph-blob ph-blob-3"></div>
+    <div class="ph-glass"></div>
+    <div class="ph-grad-anim"></div>
+    <div class="ph-lines">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <line x1="0" y1="40" x2="700" y2="360" stroke="rgba(255,255,255,.06)" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0,0;70,0;0,0" dur="9s" repeatCount="indefinite"/></line>
+        <line x1="400" y1="0" x2="1100" y2="360" stroke="rgba(227,107,30,.07)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;-55,0;0,0" dur="12s" repeatCount="indefinite"/></line>
+        <line x1="1000" y1="0" x2="600" y2="360" stroke="rgba(255,255,255,.04)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;40,0;0,0" dur="16s" repeatCount="indefinite"/></line>
+        <circle cx="200" cy="150" r="120" fill="none" stroke="rgba(61,187,108,.08)" stroke-width="1.5"><animate attributeName="r" values="100;145;100" dur="7s" repeatCount="indefinite"/></circle>
+        <circle cx="1300" cy="200" r="90" fill="none" stroke="rgba(227,107,30,.06)" stroke-width="1"><animate attributeName="r" values="80;110;80" dur="5s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i>›</i><span style="cursor:default;color:rgba(255,255,255,.6)">Projects</span></div>
+      <div class="section-label">Our Portfolio</div>
+      <h1 class="section-h2" style="font-size:clamp(2rem,4vw,3.5rem)">Projects That<br/><em>Speak for Themselves</em></h1>
+      <p class="section-sub" style="margin-top:.8rem">500+ completed projects across Visakhapatnam — residential, commercial, and interior fit-outs.</p>
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="projects-grid">
+        <div class="project-card reveal d1"><div class="project-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Residential</span></div><div class="project-body"><h3>Luxury Villa — Madhurawada</h3><p>4BHK luxury villa with swimming pool, landscaped garden, and full interior fitout completed in 14 months.</p><div class="project-meta"><span>4 BHK</span><span>3,200 sq ft</span><span>Madhurawada</span></div></div></div>
+        <div class="project-card reveal d2"><div class="project-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Commercial</span></div><div class="project-body"><h3>Office Complex — Dwaraka Nagar</h3><p>G+4 commercial office building with modern façade, open-plan interiors, and full MEP installation.</p><div class="project-meta"><span>G+4</span><span>18,000 sq ft</span><span>Dwaraka Nagar</span></div></div></div>
+        <div class="project-card reveal d3"><div class="project-img"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Residential</span></div><div class="project-body"><h3>Modern Duplex — Gajuwaka</h3><p>Contemporary 3BHK duplex with rooftop terrace, premium Italian marble flooring, and smart home wiring.</p><div class="project-meta"><span>3 BHK</span><span>2,100 sq ft</span><span>Gajuwaka</span></div></div></div>
+        <div class="project-card reveal d4"><div class="project-img"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Interior</span></div><div class="project-body"><h3>Full Interior — MVP Colony</h3><p>Complete interior fitout for a 2BHK flat — modular kitchen, wardrobes, false ceiling, and décor.</p><div class="project-meta"><span>2 BHK</span><span>1,100 sq ft</span><span>MVP Colony</span></div></div></div>
+        <div class="project-card reveal d5"><div class="project-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Residential</span></div><div class="project-body"><h3>Independent House — Rushikonda</h3><p>G+2 independent house on 200 sq yd plot with Vastu layout and contemporary elevation design.</p><div class="project-meta"><span>5 BHK</span><span>2,800 sq ft</span><span>Rushikonda</span></div></div></div>
+        <div class="project-card reveal d6"><div class="project-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=80" alt=""/><span class="project-tag">Renovation</span></div><div class="project-body"><h3>Renovation — Seethammadhara</h3><p>Complete structural renovation and interior remodel of a 30-year-old house — strengthening, new finishes.</p><div class="project-meta"><span>3 BHK</span><span>1,600 sq ft</span><span>Seethammadhara</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div class="contact-strip-bg"></div>
+    <div class="contact-strip-inner">
+      <a href="tel:+918919695571" class="cs-card"><div class="cs-icon-wrap">📞</div><div><div class="cs-label">Phone / WhatsApp</div><div class="cs-value">+91 89196 95571</div></div></a>
+      <a href="mailto:info@zigzex.com" class="cs-card"><div class="cs-icon-wrap">✉️</div><div><div class="cs-label">Email Us</div><div class="cs-value">info@zigzex.com</div></div></a>
+      <div class="cs-card" onclick="showPage('contact')" style="cursor:pointer"><div class="cs-icon-wrap">📍</div><div><div class="cs-label">Our Office</div><div class="cs-value">Gajuwaka, Visakhapatnam</div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="geo-lines"><svg viewBox="0 0 1440 400" preserveAspectRatio="none"><line x1="-100" y1="80" x2="500" y2="320" stroke="rgba(255,255,255,.05)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;80,0;0,0" dur="12s" repeatCount="indefinite"/></line><line x1="200" y1="0" x2="800" y2="400" stroke="rgba(227,107,30,.08)" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="0,0;-50,0;0,0" dur="9s" repeatCount="indefinite"/></line><circle cx="720" cy="200" r="180" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"><animate attributeName="r" values="160;200;160" dur="8s" repeatCount="indefinite"/></circle></svg></div>
+    <div class="cta-orb cta-orb-1"></div><div class="cta-orb cta-orb-2"></div>
+    <div class="cta-content"><h2 class="cta-heading">Your Dream Project is Next</h2><p>Let's discuss your project today and add it to our portfolio of excellence.</p><div class="cta-btns"><button class="btn-orange" onclick="showPage('contact')">Start Your Project →</button></div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════ GALLERY ════════════════ -->
+<div class="page" id="page-gallery-page">
+  <div class="page-header">
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="ph-blob ph-blob-3"></div>
+    <div class="ph-glass"></div>
+    <div class="ph-grad-anim"></div>
+    <div class="ph-lines">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <line x1="0" y1="120" x2="800" y2="360" stroke="rgba(255,255,255,.06)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;50,0;0,0" dur="11s" repeatCount="indefinite"/></line>
+        <line x1="200" y1="0" x2="1000" y2="360" stroke="rgba(227,107,30,.06)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;-45,0;0,0" dur="8s" repeatCount="indefinite"/></line>
+        <line x1="700" y1="0" x2="1440" y2="300" stroke="rgba(255,255,255,.04)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;35,0;0,0" dur="15s" repeatCount="indefinite"/></line>
+        <circle cx="720" cy="180" r="150" fill="none" stroke="rgba(61,187,108,.06)" stroke-width="1.5"><animate attributeName="r" values="130;165;130" dur="9s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i>›</i><span style="cursor:default;color:rgba(255,255,255,.6)">Gallery</span></div>
+      <div class="section-label">Photo Gallery</div>
+      <h1 class="section-h2" style="font-size:clamp(2rem,4vw,3.5rem)">Our Work in<br/><em>Pictures</em></h1>
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="section-inner reveal">
+      <div class="gallery-main" id="full-gallery-main" style="height:520px">
+        <img id="full-gallery-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80" alt=""/>
+        <div class="gallery-main-overlay"></div>
+      </div>
+      <div class="gallery-thumbs" style="grid-template-columns:repeat(6,1fr);margin-top:10px">
+        <div class="gallery-thumb active" onclick="fullGallery(0,this)"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+        <div class="gallery-thumb" onclick="fullGallery(1,this)"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+        <div class="gallery-thumb" onclick="fullGallery(2,this)"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+        <div class="gallery-thumb" onclick="fullGallery(3,this)"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+        <div class="gallery-thumb" onclick="fullGallery(4,this)"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+        <div class="gallery-thumb" onclick="fullGallery(5,this)"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=300&auto=format&fit=crop&q=80" alt=""/></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&auto=format&fit=crop&q=80" style="width:100%;height:200px;object-fit:cover;border-radius:10px;border:1.5px solid var(--border);box-shadow:var(--shadow);transition:.3s;cursor:pointer" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform=''" alt=""/>
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&auto=format&fit=crop&q=80" style="width:100%;height:200px;object-fit:cover;border-radius:10px;border:1.5px solid var(--border);box-shadow:var(--shadow);transition:.3s;cursor:pointer" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform=''" alt=""/>
+        <img src="https://images.unsplash.com/photo-1626885930974-4b69aa21bbf9?w=600&auto=format&fit=crop&q=80" style="width:100%;height:200px;object-fit:cover;border-radius:10px;border:1.5px solid var(--border);box-shadow:var(--shadow);transition:.3s;cursor:pointer" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform=''" alt=""/>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="ph-blob ph-blob-3"></div>
+    <div class="ph-glass"></div>
+    <div class="ph-grad-anim"></div>
+    <div class="ph-lines">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <line x1="0" y1="80" x2="600" y2="360" stroke="rgba(255,255,255,.06)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;60,0;0,0" dur="10s" repeatCount="indefinite"/></line>
+        <line x1="500" y1="0" x2="1200" y2="360" stroke="rgba(227,107,30,.07)" stroke-width="1.5"><animateTransform attributeName="transform" type="translate" values="0,0;-50,0;0,0" dur="13s" repeatCount="indefinite"/></line>
+        <line x1="900" y1="0" x2="400" y2="360" stroke="rgba(255,255,255,.04)" stroke-width="1"><animateTransform attributeName="transform" type="translate" values="0,0;35,0;0,0" dur="17s" repeatCount="indefinite"/></line>
+        <circle cx="400" cy="200" r="130" fill="none" stroke="rgba(61,187,108,.07)" stroke-width="1.5"><animate attributeName="r" values="110;155;110" dur="8s" repeatCount="indefinite"/></circle>
+        <circle cx="1100" cy="100" r="100" fill="none" stroke="rgba(227,107,30,.06)" stroke-width="1"><animate attributeName="r" values="85;115;85" dur="6s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i>›</i><span style="cursor:default;color:rgba(255,255,255,.6)">Contact</span></div>
+      <div class="section-label">Get In Touch</div>
+      <h1 class="section-h2" style="font-size:clamp(2rem,4vw,3.5rem)">Let's Start Your<br/><em>Project Today</em></h1>
+      <p class="section-sub" style="margin-top:.8rem">Reach out for a free consultation, quote, or just to discuss your ideas. We're always happy to help.</p>
+    </div>
+  </div>
+
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="reveal-left">
+          <div class="section-label">Contact Information</div>
+          <h2 class="section-h2" style="font-size:1.8rem;margin-bottom:1rem">We're Here to <em>Help</em></h2>
+          <p class="section-sub">Available Mon–Sat, 9 AM to 7 PM. For urgent queries, reach us on WhatsApp anytime.</p>
+          <div class="contact-info">
+            <div class="contact-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone / WhatsApp</div><div class="ci-val"><a href="tel:+918919695571">+91 89196 95571</a></div></div></div>
+            <div class="contact-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email Address</div><div class="ci-val"><a href="mailto:info@zigzex.com">info@zigzex.com</a></div></div></div>
+            <div class="contact-item"><div class="ci-icon">📍</div><div><div class="ci-label">Office Address</div><div class="ci-val">Spencer's Apartment, Flat No. 504,<br/>Sri Nagar, Gajuwaka,<br/>Visakhapatnam – 530 026</div></div></div>
+            <div class="contact-item"><div class="ci-icon">🕐</div><div><div class="ci-label">Working Hours</div><div class="ci-val">Monday – Saturday: 9:00 AM – 7:00 PM<br/>Sunday: By Appointment</div></div></div>
+            <div class="contact-item"><div class="ci-icon">📸</div><div><div class="ci-label">Instagram</div><div class="ci-val"><a href="https://www.instagram.com/kmcconstructionvizag?igsh=MTU5ZnBpZGh0aW1uNQ==" target="_blank">@kmcconstructionvizag</a></div></div></div>
+          </div>
+          <div style="margin-top:1.5rem;border-radius:12px;overflow:hidden;border:1.5px solid var(--border);box-shadow:var(--shadow)">
+            <iframe src="https://maps.google.com/maps?q=Gajuwaka%20Visakhapatnam&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="260" style="border:0;display:block" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="form-card reveal-right">
+          <div style="margin-bottom:1.8rem">
+            <div class="section-label">Send Us a Message</div>
+            <h3 style="color:var(--text);font-size:1.5rem;font-family:'Raleway',sans-serif;font-weight:800">Get a Free Quote</h3>
+          </div>
+          <div id="contact-form">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"/></div>
+              <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+            <div class="form-group"><label>Service Required *</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>Residential Construction</option>
+                <option>Commercial Building</option>
+                <option>Renovation &amp; Remodelling</option>
+                <option>Interior Design</option>
+                <option>Civil Contracting</option>
+                <option>Electrical &amp; Plumbing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Project Location</label><input type="text" placeholder="e.g. Gajuwaka, Vizag"/></div>
+            <div class="form-group"><label>Message / Project Details</label><textarea rows="4" placeholder="Tell us about your project, budget, timeline..."></textarea></div>
+            <button class="form-submit" onclick="submitForm()">Send Message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            <div style="font-size:50px;margin-bottom:1rem">✅</div>
+            <h3 style="color:var(--green);font-size:1.4rem;font-family:'Raleway',sans-serif;margin-bottom:.5rem">Message Sent!</h3>
+            <p style="color:var(--text-light);font-size:14px">Thank you for reaching out. Our team will contact you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:40px;width:auto;margin-bottom:.6rem">
+          <g transform="translate(2,4)"><polygon points="18,2 34,13 32,13 32,28 21,28 21,20 15,20 15,28 4,28 4,13 2,13" fill="none" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/><line x1="18" y1="0" x2="18" y2="4" stroke="#fbbf24" stroke-width="1.8"/><line x1="18" y1="0" x2="12" y2="3" stroke="#fbbf24" stroke-width="1.4"/><line x1="18" y1="0" x2="24" y2="3" stroke="#fbbf24" stroke-width="1.4"/></g>
+          <text x="42" y="35" font-family="Raleway,sans-serif" font-weight="900" font-size="30" fill="#4ade80">K</text>
+          <text x="65" y="35" font-family="Raleway,sans-serif" font-weight="900" font-size="30" fill="#fb923c">MC</text>
+          <text x="44" y="43" font-family="Raleway,sans-serif" font-weight="700" font-size="10" fill="#4ade80" letter-spacing="2">construction</text>
+        </svg>
+        <p>KMC Construction — Visakhapatnam's trusted construction partner. Building beautiful and affordable structures with integrity, quality, and care.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.instagram.com/kmcconstructionvizag?igsh=MTU5ZnBpZGh0aW1uNQ==" target="_blank" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="social-btn" href="https://youtube.com/@kmcconstruction?si=ZhYiG-xFBkGtxLnc" target="_blank" title="YouTube">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.997 2.997 0 0 0-2.11-2.12C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.388.566a2.997 2.997 0 0 0-2.11 2.12A31.05 31.05 0 0 0 0 12a31.05 31.05 0 0 0 .502 5.814 2.997 2.997 0 0 0 2.11 2.12C4.495 20.5 12 20.5 12 20.5s7.505 0 9.388-.566a2.997 2.997 0 0 0 2.11-2.12A31.05 31.05 0 0 0 24 12a31.05 31.05 0 0 0-.502-5.814zM9.75 15.568V8.432L15.818 12 9.75 15.568z"/></svg>
+          </a>
+          <a class="social-btn" href="https://wa.me/918919695571" target="_blank" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a class="social-btn" href="mailto:info@zigzex.com" title="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><span onclick="showPage('home')">Home</span></li>
+          <li><span onclick="showPage('about')">About Us</span></li>
+          <li><span onclick="showPage('services')">Services</span></li>
+          <li><span onclick="showPage('projects')">Projects</span></li>
+          <li><span onclick="showPage('gallery-page')">Gallery</span></li>
+          <li><span onclick="showPage('contact')">Contact</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><span>Residential Construction</span></li>
+          <li><span>Commercial Buildings</span></li>
+          <li><span>Renovation &amp; Remodelling</span></li>
+          <li><span>Interior Design</span></li>
+          <li><span>Civil Contracting</span></li>
+          <li><span>Electrical &amp; Plumbing</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+918919695571">📞 +91 89196 95571</a></li>
+          <li><a href="mailto:info@zigzex.com">✉️ info@zigzex.com</a></li>
+          <li><span>📍 Spencer's Apt, Flat 504,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sri Nagar, Gajuwaka,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Visakhapatnam – 530026</span></li>
+          <li><a href="https://www.instagram.com/kmcconstructionvizag?igsh=MTU5ZnBpZGh0aW1uNQ==" target="_blank">📸 @kmcconstructionvizag</a></li>
+          <li><a href="https://maps.app.goo.gl/9HSFt53s177mdaQAA" target="_blank">🗺️ View on Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 KMC Construction, Visakhapatnam. All rights reserved.</p>
+      <p>Follow us: <a href="https://www.instagram.com/kmcconstructionvizag?igsh=MTU5ZnBpZGh0aW1uNQ==" target="_blank">@kmcconstructionvizag</a></p>
+    </div>
+  </div>
+</footer>
+<div class="orange-stripe"></div>
+
+<script>
+// ── PAGE NAV ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links .nav-link').forEach(l=>l.classList.remove('active'));
+  const m={home:0,about:1,services:2,projects:3,'gallery-page':4,contact:5};
+  const links=document.querySelectorAll('.nav-links .nav-link');
+  if(m[id]!==undefined)links[m[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Trigger reveal for new page
+  setTimeout(()=>triggerReveal(),100);
+}
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+// ── SLIDER ──
+const slideData=[
+  {tag:"Building Vizag's Future",h:'We Build<br/><span class="g">Beautiful</span> &amp; <span class="o">Affordable</span><br/>Buildings.',s:"KMC Construction — Visakhapatnam's trusted construction partner. Quality craftsmanship, transparent pricing, and on-time delivery since our establishment."},
+  {tag:"Innovative Construction Methods",h:'High-End Tools,<br/><span class="g">Premium Materials</span>,<br/><span class="o">Superior Results</span>.',s:"We invest in the best equipment and materials so every structure we build is built to last a lifetime."},
+  {tag:"Transparent & Honest Pricing",h:'Quality You<br/><span class="g">Can Afford</span> —<br/>No Compromise.',s:"Fair pricing and ethical practices at every step. No hidden costs, no surprises — just honest, exceptional construction in Vizag."},
+];
+let cur=0,timer;
+function goSlide(n){
+  clearTimeout(timer);
+  document.getElementById('slide-'+cur).classList.remove('active');
+  document.querySelectorAll('.hero-dot')[cur].classList.remove('active');
+  cur=n;
+  document.getElementById('slide-'+cur).classList.add('active');
+  document.querySelectorAll('.hero-dot')[cur].classList.add('active');
+  document.getElementById('slide-tag').textContent=slideData[cur].tag;
+  document.getElementById('slide-heading').innerHTML=slideData[cur].h;
+  document.getElementById('slide-sub').textContent=slideData[cur].s;
+  timer=setTimeout(()=>changeSlide(1),5000);
+}
+function changeSlide(d){goSlide((cur+d+slideData.length)%slideData.length)}
+timer=setTimeout(()=>changeSlide(1),5000);
+
+// ── HOME GALLERY ──
+const hImgs=['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&auto=format&fit=crop&q=80'];
+function homeGallery(i,el){
+  document.getElementById('home-gallery-img').src=hImgs[i];
+  document.querySelectorAll('#page-home .gallery-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── FULL GALLERY ──
+const fImgs=['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&auto=format&fit=crop&q=80','https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&auto=format&fit=crop&q=80'];
+function fullGallery(i,el){
+  document.getElementById('full-gallery-img').src=fImgs[i];
+  document.querySelectorAll('#page-gallery-page .gallery-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── DRAG SCROLL FOR VIDEO TRACKS ──
+document.querySelectorAll('.video-scroll-track').forEach(track=>{
+  let isDown=false,startX,scrollLeft;
+  track.addEventListener('mousedown',e=>{isDown=true;track.classList.add('active');startX=e.pageX-track.offsetLeft;scrollLeft=track.scrollLeft});
+  track.addEventListener('mouseleave',()=>{isDown=false});
+  track.addEventListener('mouseup',()=>{isDown=false});
+  track.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-track.offsetLeft;const walk=(x-startX)*2;track.scrollLeft=scrollLeft-walk});
+  track.addEventListener('touchstart',e=>{startX=e.touches[0].pageX-track.offsetLeft;scrollLeft=track.scrollLeft},{passive:true});
+  track.addEventListener('touchmove',e=>{const x=e.touches[0].pageX-track.offsetLeft;const walk=(x-startX)*2;track.scrollLeft=scrollLeft-walk},{passive:true});
+});
+
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+
+function submitForm(){
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+
+// ── SCROLL REVEAL ──
+function triggerReveal(){
+  const els=document.querySelectorAll('.page.active .reveal,.page.active .reveal-left,.page.active .reveal-right');
+  els.forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-80){
+      el.classList.add('visible');
+    }
+  });
+}
+
+function onScroll(){triggerReveal()}
+window.addEventListener('scroll',onScroll,{passive:true});
+// Initial trigger
+setTimeout(triggerReveal,200);
+</script>
+</body>
+</html>
